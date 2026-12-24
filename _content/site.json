@@ -139,8 +139,8 @@
           "url": "https://arxiv.org/abs/2611.10400"
         },
         {
-          "label": "video (earlier version)",
-          "url": "CORL26/corl_26_presentation_video.mp4"
+          "label": "video",
+          "url": "videos/mind-20261224-020827.mp4"
         },
         {
           "label": "Project Page",
@@ -150,13 +150,13 @@
       "summary": "MIND splits a vision-language-action policy's internal activations into sparse features and names the ones that match a manipulation concept on held-out runs. A monitor on those named features catches failures as they happen and explains them. With π_{0.5} in simulation it caught 99% of failures, against 95% for a monitor on the full activation, with half that monitor's false alarms.",
       "media": {
         "kind": "clip",
-        "clip": "assets/teasers/mind.mp4",
-        "poster": "assets/teasers/mind.jpg",
-        "full_video": "CORL26/corl_26_presentation_video.mp4",
-        "video_poster": "assets/posters/mind.jpg",
-        "video_title": "MIND: video of an earlier version",
-        "duration": "2:52",
-        "alt": "Robot arm next to a live readout of the policy's named features"
+        "clip": "assets/uploads/mind-clip-20261224-020827.mp4",
+        "poster": "assets/uploads/mind-clip-20261224-020827.jpg",
+        "full_video": "videos/mind-20261224-020827.mp4",
+        "video_poster": "assets/uploads/mind-clip-20261224-020827.jpg",
+        "video_title": "MIND (ICLR 2027)",
+        "duration": "3:28",
+        "alt": "Franka arm lifting a pot next to a live readout of the policy's named features"
       }
     },
     {
@@ -191,9 +191,37 @@
         "image": "assets/teasers/mok.jpg",
         "alt": "Franka arm with an Inspire hand at the start and the end of cup stacking"
       }
+    },
+    {
+      "id": "ifsafe",
+      "title": "This is Why You are Failing and Here is a Way to Recover: A Safety Watchdog for Visuomotor Policy",
+      "title_url": "",
+      "authors": "",
+      "venue": "Submitted to *RSS 2027*",
+      "links": [],
+      "summary": "IF-Safe works out what is unsafe for a task from the policy's own successful and failed runs. It looks at the policy's internal features and at how the robot and the objects sit relative to each other, and builds a control barrier function from the limits it finds. When an action would break one of them, IF-Safe corrects it along the gradient of a learned value function.",
+      "media": {
+        "kind": "image",
+        "image": "assets/uploads/ifsafe-20261224-020827.jpg",
+        "alt": "Franka arm pouring from an orange cup into a blue bowl"
+      }
+    },
+    {
+      "id": "foresafe",
+      "title": "Fore-Safe: Imagine the Whole Task before the Robot Moves",
+      "title_url": "",
+      "authors": "",
+      "venue": "Submitted to *IROS 2027*",
+      "links": [],
+      "summary": "A warning in the middle of a task can come too late: spilled water can't be taken back. Fore-Safe takes a policy that plans all its actions from one camera view and plays them out in a simulated copy of the scene first. The robot starts only if the task gets done there. If it doesn't, Fore-Safe looks for a nearby starting position from which the same policy succeeds, and stops the robot when there is none.",
+      "media": {
+        "kind": "image",
+        "image": "assets/uploads/foresafe-20261224-020827.jpg",
+        "alt": "Simulated Franka arm with the imagined paths of its gripper from a cup to a bowl"
+      }
     }
   ],
-  "current_work": "I'm now working on IF-Safe (*This is Why You are Failing and Here is a Way to Recover: A Safety Watchdog for Visuomotor Policy*, to be submitted to RSS 2027). It finds task-specific safety constraints inside a trained policy and turns them, with other easy-to-build criteria, into a control barrier function. When an action would break a constraint, IF-Safe corrects it along the gradient of a learned value function.",
+  "current_work": "I'm working on [Fore-Safe](#p-foresafe) right now.",
   "experience": [
     {
       "role": "Graduate Research Assistant",
@@ -230,22 +258,42 @@
       "bold": "B.Sc. in Robotics and Mechatronics Engineering",
       "rest": "University of Dhaka",
       "when": "2017 – 2021"
-    },
-    {
-      "bold": "",
-      "rest": "Government Honors Scholarship, for academic results in the B.Sc.",
-      "when": "2023"
-    },
-    {
-      "bold": "",
-      "rest": "IFIC Bank Trust Fund Research Grant, for undergraduate research",
-      "when": "2022"
-    },
-    {
-      "bold": "",
-      "rest": "Finalist, Robi Datathon 2.0 (top 10 of 325 teams)",
-      "when": "2022"
     }
   ],
-  "updated": "December 2026"
+  "updated": "December 2026",
+  "sections": [
+    {
+      "id": "awards",
+      "title": "Awards and honors",
+      "layout": "rows",
+      "items": [
+        {
+          "bold": "",
+          "rest": "Government Honors Scholarship, for academic results in the B.Sc.",
+          "when": "2023",
+          "details": ""
+        },
+        {
+          "bold": "",
+          "rest": "IFIC Bank Trust Fund Research Grant, for undergraduate research",
+          "when": "2022",
+          "details": ""
+        },
+        {
+          "bold": "",
+          "rest": "Finalist, Robi Datathon 2.0 (top 10 of 325 teams)",
+          "when": "2022",
+          "details": ""
+        }
+      ],
+      "paragraphs": []
+    }
+  ],
+  "order": [
+    "news",
+    "education",
+    "publications",
+    "experience",
+    "awards"
+  ]
 }

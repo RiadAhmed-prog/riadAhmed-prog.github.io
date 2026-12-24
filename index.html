@@ -17,6 +17,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+.more-news { display: none; }
+@media screen {
+  .js .news:not(.all) li:nth-child(n+4) { display: none; }
+  .js .more-news { display: inline-block; margin-top: 10px; padding: 4px 14px; font: inherit; font-size: 14px;
+    color: var(--link); background: none; border: 1px solid var(--rule); border-radius: 4px; cursor: pointer; }
+  .js .more-news:hover { color: var(--link-hover); border-color: currentColor; }
+}
+  </style>
+  <script>document.documentElement.classList.add('js')</script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -48,7 +58,7 @@
 
   <section id="news">
     <h2>News</h2>
-    <ul class="news">
+    <ul class="news" id="news-list">
       <li><span class="date">Dec 2026</span><span><a href="#p-mind">MIND</a> has been accepted at ICLR 2027</span></li>
       <li><span class="date">Dec 2026</span><span><a href="#p-mok">MoK</a> is on arXiv.</span></li>
       <li><span class="date">Nov 2026</span><span><a href="#p-mind">MIND</a>, our paper on detecting and explaining policy failures, is on arXiv.</span></li>
@@ -57,6 +67,19 @@
       <li><span class="date">May 2026</span><span>Posted <a href="#p-todo">To Do or Not to Do</a> on arXiv.</span></li>
       <li><span class="date">Apr 2026</span><span><a href="#p-tailsafe">TAIL-Safe</a> was accepted to RSS 2026 in Sydney.</span></li>
       <li><span class="date">Jan 2025</span><span>Started my Ph.D. at UNH.</span></li>
+    </ul>
+    <button type="button" class="more-news" aria-expanded="false" aria-controls="news-list">More (5)</button>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <ul class="rows">
+      <li>
+        <div class="row-head"><span><strong>Ph.D. in Computer Science</strong>, University of New Hampshire</span><span class="when">2025 – present</span></div>
+      </li>
+      <li>
+        <div class="row-head"><span><strong>B.Sc. in Robotics and Mechatronics Engineering</strong>, University of Dhaka</span><span class="when">2017 – 2021</span></div>
+      </li>
     </ul>
   </section>
 
@@ -104,9 +127,9 @@
     </div>
 
     <div class="pub" id="p-mind">
-      <a class="pub-media" href="CORL26/corl_26_presentation_video.mp4" data-video="CORL26/corl_26_presentation_video.mp4" data-title="MIND: video of an earlier version" data-poster="assets/posters/mind.jpg" title="Watch the full video (2:52)">
-        <video class="teaser" muted loop playsinline preload="none" poster="assets/teasers/mind.jpg"
-               src="assets/teasers/mind.mp4" aria-label="Robot arm next to a live readout of the policy&#x27;s named features"></video>
+      <a class="pub-media" href="videos/mind-20261224-020827.mp4" data-video="videos/mind-20261224-020827.mp4" data-title="MIND (ICLR 2027)" data-poster="assets/uploads/mind-clip-20261224-020827.jpg" title="Watch the full video (3:28)">
+        <video class="teaser" muted loop playsinline preload="none" poster="assets/uploads/mind-clip-20261224-020827.jpg"
+               src="assets/uploads/mind-clip-20261224-020827.mp4" aria-label="Franka arm lifting a pot next to a live readout of the policy&#x27;s named features"></video>
       </a>
       <div class="pub-text">
         <h3><a href="https://arxiv.org/abs/2611.10400">Detecting and Explaining Robot Policy Failures from Sparse Internal Features</a></h3>
@@ -114,7 +137,7 @@
         <p class="venue">Accepted at <em>ICLR 2027</em></p>
         <p class="pub-links">
           <a href="https://arxiv.org/abs/2611.10400">arXiv</a> /
-          <a href="CORL26/corl_26_presentation_video.mp4" data-video="CORL26/corl_26_presentation_video.mp4" data-title="MIND: video of an earlier version" data-poster="assets/posters/mind.jpg">video (earlier version)</a> /
+          <a href="videos/mind-20261224-020827.mp4" data-video="videos/mind-20261224-020827.mp4" data-title="MIND (ICLR 2027)" data-poster="assets/uploads/mind-clip-20261224-020827.jpg">video</a> /
           <a href="https://assistiveroboticsunh.github.io/MIND/">Project Page</a>
         </p>
         <p class="summary">
@@ -156,8 +179,36 @@
       </div>
     </div>
 
+    <div class="pub" id="p-ifsafe">
+      <div class="pub-media">
+        <img src="assets/uploads/ifsafe-20261224-020827.jpg" width="640" height="360" loading="lazy"
+             alt="Franka arm pouring from an orange cup into a blue bowl">
+      </div>
+      <div class="pub-text">
+        <h3>This is Why You are Failing and Here is a Way to Recover: A Safety Watchdog for Visuomotor Policy</h3>
+        <p class="venue">Submitted to <em>RSS 2027</em></p>
+        <p class="summary">
+          IF-Safe works out what is unsafe for a task from the policy's own successful and failed runs. It looks at the policy's internal features and at how the robot and the objects sit relative to each other, and builds a control barrier function from the limits it finds. When an action would break one of them, IF-Safe corrects it along the gradient of a learned value function.
+        </p>
+      </div>
+    </div>
+
+    <div class="pub" id="p-foresafe">
+      <div class="pub-media">
+        <img src="assets/uploads/foresafe-20261224-020827.jpg" width="640" height="360" loading="lazy"
+             alt="Simulated Franka arm with the imagined paths of its gripper from a cup to a bowl">
+      </div>
+      <div class="pub-text">
+        <h3>Fore-Safe: Imagine the Whole Task before the Robot Moves</h3>
+        <p class="venue">Submitted to <em>IROS 2027</em></p>
+        <p class="summary">
+          A warning in the middle of a task can come too late: spilled water can't be taken back. Fore-Safe takes a policy that plans all its actions from one camera view and plays them out in a simulated copy of the scene first. The robot starts only if the task gets done there. If it doesn't, Fore-Safe looks for a nearby starting position from which the same policy succeeds, and stops the robot when there is none.
+        </p>
+      </div>
+    </div>
+
     <p class="current">
-      I'm now working on IF-Safe (<em>This is Why You are Failing and Here is a Way to Recover: A Safety Watchdog for Visuomotor Policy</em>, to be submitted to RSS 2027). It finds task-specific safety constraints inside a trained policy and turns them, with other easy-to-build criteria, into a control barrier function. When an action would break a constraint, IF-Safe corrects it along the gradient of a learned value function.
+      I'm working on <a href="#p-foresafe">Fore-Safe</a> right now.
     </p>
   </section>
 
@@ -181,15 +232,9 @@
     </ul>
   </section>
 
-  <section id="education">
-    <h2>Education and honors</h2>
+  <section id="s-awards" class="custom">
+    <h2>Awards and honors</h2>
     <ul class="rows">
-      <li>
-        <div class="row-head"><span><strong>Ph.D. in Computer Science</strong>, University of New Hampshire</span><span class="when">2025 – present</span></div>
-      </li>
-      <li>
-        <div class="row-head"><span><strong>B.Sc. in Robotics and Mechatronics Engineering</strong>, University of Dhaka</span><span class="when">2017 – 2021</span></div>
-      </li>
       <li>
         <div class="row-head"><span>Government Honors Scholarship, for academic results in the B.Sc.</span><span class="when">2023</span></div>
       </li>
@@ -213,6 +258,20 @@
   <video controls playsinline preload="none"></video>
 </dialog>
 
+<script>
+(function () {
+  var button = document.querySelector('.more-news');
+  if (!button) return;
+  var list = document.getElementById('news-list'), more = button.textContent;
+  button.addEventListener('click', function () {
+    var all = list.classList.toggle('all');
+    button.setAttribute('aria-expanded', all ? 'true' : 'false');
+    button.textContent = all ? 'Show fewer' : more;
+    if (!all && list.getBoundingClientRect().top < 0) list.parentNode.scrollIntoView();
+  });
+})();
+</script>
+
 </body>
 </html>
-<!-- build 9d9bf67af930 -->
+<!-- build dc9af92a928b -->
