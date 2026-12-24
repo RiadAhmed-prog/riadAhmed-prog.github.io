@@ -33,12 +33,20 @@
   ],
   "news": [
     {
+      "date": "Dec 2026",
+      "text": "[MIND](#p-mind) has been accepted at ICLR 2027"
+    },
+    {
+      "date": "Dec 2026",
+      "text": "[MoK](#p-mok) is on arXiv."
+    },
+    {
       "date": "Nov 2026",
       "text": "[MIND](#p-mind), our paper on detecting and explaining policy failures, is on arXiv."
     },
     {
       "date": "Oct 2026",
-      "text": "**Mok** is submitted to ICRA 2027"
+      "text": "[MoK](#p-mok) is submitted to ICRA 2027"
     },
     {
       "date": "Jun 2026",
@@ -124,7 +132,7 @@
       "title": "Detecting and Explaining Robot Policy Failures from Sparse Internal Features",
       "title_url": "https://arxiv.org/abs/2611.10400",
       "authors": "**Riad Ahmed**, [Sujosh Nag](https://www.sujoshnag.com/), [Moniruzzaman Akash](https://mnakash.com/), [Momotaz Begum](https://www.cs.unh.edu/~mbegum/)",
-      "venue": "Under review at *ICLR 2027*",
+      "venue": "Accepted at *ICLR 2027*",
       "links": [
         {
           "label": "arXiv",
@@ -133,6 +141,10 @@
         {
           "label": "video (earlier version)",
           "url": "CORL26/corl_26_presentation_video.mp4"
+        },
+        {
+          "label": "Project Page",
+          "url": "https://assistiveroboticsunh.github.io/MIND/"
         }
       ],
       "summary": "MIND splits a vision-language-action policy's internal activations into sparse features and names the ones that match a manipulation concept on held-out runs. A monitor on those named features catches failures as they happen and explains them. With π_{0.5} in simulation it caught 99% of failures, against 95% for a monitor on the full activation, with half that monitor's false alarms.",
@@ -235,5 +247,5 @@
       "when": "2022"
     }
   ],
-  "updated": "November 2026"
+  "updated": "December 2026"
 }
